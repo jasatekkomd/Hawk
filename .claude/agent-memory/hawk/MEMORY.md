@@ -235,3 +235,8 @@ No secrets, credentials or PHI here, ever.
 - [ ] **Parked (Jasper, 21 Oct):** confirm with Anbuu the ekko-ds treatment/copy for 5 undrawn Patients failure states (Patient Info
   validation + save failure, roster load failure, empty Documents, unopenable file), then update PAT-UX-028.
 - [ ] Fix `DEV_V2_VITE_CORE_SERVICE_URL` for app-dev-v2 or retire it. Doctor-only account on api-dev still missing.
+
+## Release paths (11 Dec 2026)
+- **app-dev2 is built from `develop-v2` HEAD**, not `dev` (dev is stale, a1bd5af). Verify a merge is live by grepping the bundle (fetch index JS, then every `assets/*.js` it names, plus the lazy `visits-route-*.js`), e.g. PR #453 strings were present at last-modified 10 Dec 20:25 UTC.
+- **Production is pinned, not auto-deployed**: `develop-v2:deploy/v2-prod/web-candidate.json` holds the source commit. Stage workflow runs only when that file changes. On 11 Dec it pointed at a28fe801 (PR #462, 9 Dec), so merges after it (e.g. PR #453, merged 10 Dec 16:55 UTC) are NOT on prod until the descriptor is bumped.
+- Clone ekko-web-app with `git clone --depth 1`; `gh` needs `env -u GH_TOKEN`; use `git fetch --depth=N origin <branch>:<branch>` for develop-v2 and PR heads (`refs/pull/N/head`).
