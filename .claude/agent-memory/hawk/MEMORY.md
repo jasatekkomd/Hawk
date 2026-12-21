@@ -142,6 +142,8 @@ No secrets, credentials or PHI here, ever.
 
 - PR #571 review (21 Dec, V2-762 two-step Create Visit, head 0dd760b, OPEN; no PR comments per Jasper): tests 187 files/1808 pass, tsc (run design:types+reuse:types first, else 1400 false TS2307), lint, regression register OK. Found: no focus after picking a patient (body), patient search failure has no Retry, Create patient stays live while inline ABHA OTP/Create ABHA is open, ABHA field renders after all form fields (design: after Phone), Sex has no default (design: Male preselected), header/rows show phone (design UHID [+ABHA]). Not built (PR says): Create Patient & Visit, workflow card, hide Dept/Doctor. Shared patient-row/chip CSS lands in index CSS, so Calendar/Hospital keep styles.
 
+- PR #573 review (21 Dec, V2-767 Pending worklist + intake Create drawer + useListbox dialog cap, head 6174046, OPEN, no PR comments): 327 files/2860 tests, tsc, lint, register OK. Found: row Doctor box shows raw doctor UUID when requested doctor unavailable (Combo labelFor falls back to value); drawer gets no focus, Escape does nothing, background not inert despite aria-modal; reject dialog lacks patient name + optional note (design reject-intake); edits vendored src/ekko-ds/useListbox (sync will revert; global float-menu change, transformed ancestors now cap menus app-wide); replaces hub-recorded compact table without hub update.
+
 ## V2 testing facts (from dev @ a1bd5af, 2026-09-17)
 - **Spec knowledge (26 Oct): `v2-knowledge/00-INDEX.md`** (+6 digests). `main` .ai is stale; read .ai on ian-v2-lane.
   Jasper 30 Oct: for every module, take module knowledge from the AI Hub (.ai/features/<slug>) AND the ekko-ds design-spec.
