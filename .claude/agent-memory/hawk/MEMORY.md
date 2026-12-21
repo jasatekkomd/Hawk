@@ -140,6 +140,8 @@ No secrets, credentials or PHI here, ever.
 
 - V2-436 retest (15 Dec, dev2 build 15 Dec 09:31 UTC, Doctor, Visitcheck fc39a3d2 Consultation > Patient Advice; PR #460 merged 11 Dec): Comment 19963 (no Advice Undo/Redo) FIXED, group present (#card-advice [data-undo]). STILL FAILS (Vignesh 12 Dec): Redo of an undone add -> PUT /patient-advice/encounter/:id/rows 500 (3/3); Undo of a removed row -> 500 (1/1); banner 'advice save could not be confirmed', autosave then stops. Add + Undo-of-add = 200. History is session-only. Row remove = 'Remove advice: <text>', no confirm. Test rows cleaned (advice empty). Evidence /home/user/v2-436.
 
+- PR #571 review (21 Dec, V2-762 two-step Create Visit, head 0dd760b, OPEN; no PR comments per Jasper): tests 187 files/1808 pass, tsc (run design:types+reuse:types first, else 1400 false TS2307), lint, regression register OK. Found: no focus after picking a patient (body), patient search failure has no Retry, Create patient stays live while inline ABHA OTP/Create ABHA is open, ABHA field renders after all form fields (design: after Phone), Sex has no default (design: Male preselected), header/rows show phone (design UHID [+ABHA]). Not built (PR says): Create Patient & Visit, workflow card, hide Dept/Doctor. Shared patient-row/chip CSS lands in index CSS, so Calendar/Hospital keep styles.
+
 ## V2 testing facts (from dev @ a1bd5af, 2026-09-17)
 - **Spec knowledge (26 Oct): `v2-knowledge/00-INDEX.md`** (+6 digests). `main` .ai is stale; read .ai on ian-v2-lane.
   Jasper 30 Oct: for every module, take module knowledge from the AI Hub (.ai/features/<slug>) AND the ekko-ds design-spec.
